@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV6 Clock Demo</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { display: block; }
+  #fallback {
+    display: none;
+    color: #fff;
+    font: 700 14vw/100vh ui-monospace, Consolas, monospace;
+    text-align: center;
+    user-select: none;
+  }
+  #musicHint {
+    position: fixed;
+    left: 0; right: 0; bottom: 24px;
+    color: #9aa4b0;
+    font: 500 14px ui-monospace, Consolas, monospace;
+    text-align: center;
+    letter-spacing: .08em;
+    user-select: none;
+    pointer-events: none;
+    opacity: .8;
+  }
+</style>
+</head>
+<body>
+<div id="fallback"></div>
+<div id="musicHint">нажмите, чтобы включить/выключить музыку</div>
+<audio id="music" src="/music.mp3" loop preload="auto"></audio>
+<script>
+  window.__startFallback = function () {
+    var el = document.getElementById('fallback');
+    if (el.__on) return;
+    el.__on = true;
+    el.style.display = 'block';
+    var tick = function () {
+      var d = new Date();
+      el.textContent = [d.getHours(), d.getMinutes(), d.getSeconds()]
+        .map(function (n) { return String(n).padStart(2, '0'); })
+        .join(':');
+    };
+    tick();
+    setInterval(tick, 250);
+  };
+  setTimeout(function () { if (!window.__clockReady) window.__startFallback(); }, 5000);
+</script>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
